@@ -4,7 +4,7 @@ Tian Tian, Ying Wang, Bi-Cheng Dong, Mark van Kleunen and Fei-Hai Yu
 
 ## Overview
 
-This repository contains the processed data and R scripts supporting the manuscript “Global leaf-size patterns are consistent across native and alien plants”.
+This repository contains the processed data, R scripts and analysis outputs supporting the manuscript “Global leaf-size patterns are consistent across native and alien plants”.
 
 ## Data
 
