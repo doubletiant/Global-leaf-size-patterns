@@ -238,7 +238,7 @@ icc_df <- as.data.frame(icc_results)
 
 write_csv(
   icc_df,
-  paste0("Output/icc_results_", catergory, ".csv")
+  paste0("Output/ICC_native.csv")
 )
 
 

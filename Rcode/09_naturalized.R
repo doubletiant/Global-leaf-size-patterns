@@ -238,7 +238,7 @@ print(icc_results)
 # Export ICC results
 write_csv(
   as.data.frame(icc_results),
-  paste0("Output/icc_results_", catergory, ".csv")
+  paste0("Output/ICC_naturalized.csv")
 )
 
 
