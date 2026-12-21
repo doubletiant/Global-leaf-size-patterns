@@ -7,7 +7,6 @@
 # Outputs: Supplementary Table 3
 # =============================================================================
 
-
 # =============================================================================
 # 1. Load required packages
 # =============================================================================
@@ -178,6 +177,16 @@ r2_best <- r.squaredGLMM(best_model_reml)
 cat("\nMarginal R-squared:", round(r2_best[1], 4), "\n")
 cat("\nConditional R-squared:", round(r2_best[2], 4), "\n")
 
+# Export marginal and conditional R-squared
+model_r2 <- tibble::tibble(
+  R2m = r2_best[1, "R2m"],
+  R2c = r2_best[1, "R2c"]
+)
+
+write_csv(
+  model_r2,
+  file.path(out_dir, "Table_S3_interactions_model_R2.csv")
+)
 
 # =============================================================================
 # 7. Extract fixed effects and confidence intervals
