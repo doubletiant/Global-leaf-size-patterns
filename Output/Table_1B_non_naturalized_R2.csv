@@ -1,0 +1,7 @@
+variable,R2m,R2c,Unique,Average.share,Individual,I.perc...
+full model,0.366605248,0.610896416,NA,NA,NA,NA
+TWM_scaled,NA,NA,-0.0028,0.0073,0.0045,1.23
+MAP_scaled,NA,NA,0.0393,0.0735,0.1128,30.77
+AWC_scaled,NA,NA,-9.00E-04,0.0019,0.001,0.27
+pH_scaled,NA,NA,0.1719,0.0446,0.2165,59.06
+CN_scaled,NA,NA,0.0492,-0.0174,0.0318,8.67

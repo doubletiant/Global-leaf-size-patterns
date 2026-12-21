@@ -1,0 +1,9 @@
+effect,group,term,estimate,std.error,statistic,df,p.value
+fixed,NA,(Intercept),2.5221,0.2439,10.3425,114.3896,0
+fixed,NA,TWM_scaled,0.3411,0.214,1.5939,44.0642,0.1181
+fixed,NA,MAP_scaled,0.5671,0.3552,1.5965,100.1976,0.1135
+fixed,NA,AWC_scaled,0.2399,0.1728,1.3883,29.8217,0.1753
+fixed,NA,pH_scaled,-1.0106,0.3293,-3.069,64.0378,0.0031
+fixed,NA,CN_scaled,-0.6792,0.2779,-2.4442,28.8835,0.0209
+ran_pars,Site.number,sd__(Intercept),0.2746,NA,NA,NA,NA
+ran_pars,Residual,sd__Observation,1.4956,NA,NA,NA,NA
