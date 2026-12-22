@@ -219,7 +219,7 @@ theme_pub <- theme_classic(
 
 
 # =============================================================================
-# 5. Perform one-way ANOVA and Tukey's HSD tests
+# 5. Perform one-way ANOVA and SNK tests
 # =============================================================================
 
 # Initialize lists for storing plots and statistical results
@@ -262,12 +262,30 @@ for (variable in names(var_labels)) {
     stop("Cannot estimate ANOVA statistics for ", variable)
   }
   
-  # Perform Tukey's HSD post hoc tests
-  tukey <- TukeyHSD(
-    fit,
-    "Group",
-    conf.level = 0.95
-  )$Group
+  # Student-Newman-Keuls (SNK) test for three ordered group means.
+  # Use the harmonic mean of group sizes for this unbalanced design.
+  means <- tapply(d$value, d$Group, mean)
+  n_harmonic <- 1 / mean(1 / as.numeric(table(d$Group)))
+  se_range <- sqrt(tab["Residuals", "Mean Sq"] / n_harmonic)
+  pairs_snk <- combn(group_order, 2)
+  first <- pairs_snk[1, ]
+  second <- pairs_snk[2, ]
+  differences <- means[second] - means[first]
+  ranks <- rank(means, ties.method = "first")
+  span <- abs(ranks[second] - ranks[first]) + 1L
+  p_range <- ptukey(
+    abs(differences) / se_range,
+    nmeans = span,
+    df = df.residual(fit),
+    lower.tail = FALSE
+  )
+  
+  # Adjacent comparisons require rejection of the full range first.
+  stopifnot(length(means) == 3L, all(is.finite(p_range)))
+  snk_p <- setNames(
+    pmax(p_range, p_range[span == 3L]),
+    paste(second, first, sep = "-")
+  )
   
   
   # ---------------------------------------------------------------------------
@@ -286,14 +304,12 @@ for (variable in names(var_labels)) {
     R_squared = r_squared
   )
   
-  # Store the results of Tukey's HSD tests
+  # Store the results of SNK tests
   pairwise_tables[[variable]] <- tibble(
     variable = variable,
-    comparison = rownames(tukey),
-    difference = tukey[, "diff"],
-    lower_95 = tukey[, "lwr"],
-    upper_95 = tukey[, "upr"],
-    P_Tukey = tukey[, "p adj"]
+    comparison = names(snk_p),
+    difference = as.numeric(differences),
+    P_SNK = as.numeric(snk_p)
   )
   
   
@@ -313,7 +329,7 @@ for (variable in names(var_labels)) {
     )
   )
   
-  # Assign pairwise significance using Tukey-adjusted P-values
+  # Assign pairwise significance using SNK P-values
   for (pair in combn(group_order, 2, simplify = FALSE)) {
     
     key <- paste(
@@ -323,19 +339,13 @@ for (variable in names(var_labels)) {
     )
     
     significant[pair[1], pair[2]] <-
-      tukey[key, "p adj"] < sig_threshold
+      snk_p[key] < sig_threshold
     
     significant[pair[2], pair[1]] <-
       significant[pair[1], pair[2]]
   }
   
-  # Calculate group means and arrange them in descending order
-  means <- tapply(
-    d$value,
-    d$Group,
-    mean
-  )
-  
+  # Arrange group means in descending order
   ord <- names(
     sort(means, decreasing = TRUE)
   )
@@ -497,8 +507,8 @@ for (variable in names(var_labels)) {
     theme_pub
   
   # Display significance letters only when at least one
-  # Tukey-adjusted pairwise comparison is statistically significant
-  if (any(significant)) {
+  # SNK pairwise comparison is statistically significant
+  if (p_value < sig_threshold && any(significant)) {
     
     group_summary$label_y <-
       group_summary$upper_whisker +
@@ -589,7 +599,7 @@ anova_results <- bind_rows(overall_tables) %>%
   )
 
 # Combine pairwise comparison results
-tukey_results <- bind_rows(pairwise_tables)
+snk_results <- bind_rows(pairwise_tables)
 
 # Combine group-level summary statistics
 group_results <- bind_rows(group_tables)
@@ -600,10 +610,10 @@ write_csv(
   out("ANOVA_results.csv")
 )
 
-# Export Tukey's HSD pairwise comparisons
+# Export SNK pairwise comparisons
 write_csv(
-  tukey_results,
-  out("Tukey_pairwise_results.csv")
+  snk_results,
+  out("SNK_pairwise_results.csv")
 )
 
 # Export descriptive statistics and significance letters
