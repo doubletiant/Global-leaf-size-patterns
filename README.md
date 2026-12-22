@@ -1,6 +1,6 @@
 # Global leaf-size patterns are consistent across native and alien plants
 
-Tian Tian, Ying Wang, Bi-Cheng Dong, Mark van Kleunen and Fei-Hai Yu
+Tian Tian, Ying Wang, Min Tang, Fei-Hai Yu, Bi-Cheng Dong, Mark van Kleunen
 
 ## Overview
 
@@ -11,7 +11,7 @@ This repository contains the processed data, R scripts and analysis outputs supp
 The `Data/` directory contains the following files.
 
 | File | Description |
-|---|---|
+| --- | --- |
 | `Global_leaf_size_data_20261221.csv` | Processed dataset containing leaf area, taxonomic information, geographic coordinates, invasion status, climatic variables and soil properties. |
 | `Global_leaf_size_phylogeny_20261221.tre` | Phylogenetic tree of 6,282 vascular plant species in Newick format. |
 | `Global_leaf_size_graft_status_20261221.csv` | Species grafting status and phylogenetic tip information. |
@@ -19,11 +19,11 @@ The `Data/` directory contains the following files.
 Invasion status is encoded in the variable `alien.status`.
 
 | Code | Plant group | Records | Species | Sampling plots |
-|---|---|---:|---:|---:|
+| --- | --- | ---: | ---: | ---: |
 | 0 | Native | 10,446 | 5,819 | 634 |
 | 1 | Non-naturalized | 650 | 462 | 248 |
 | 2 | Naturalized | 161 | 133 | 48 |
-| | **Total** | **11,257** | **6,282** | **639** |
+|  | **Total** | **11,257** | **6,282** | **639** |
 
 Invasion status was determined at the regional level. A species may belong to different plant groups across regions, and a sampling plot may contain multiple plant groups.
 
@@ -48,7 +48,7 @@ packages <- c(
 
 missing_packages <- setdiff(packages, rownames(installed.packages()))
 
-if (length(missing_packages)) {
+if (length(missing_packages) > 0) {
   install.packages(missing_packages)
 }
 ```
@@ -58,13 +58,13 @@ if (length(missing_packages)) {
 The `Rcode/` directory contains the following scripts.
 
 | Script | Description | Corresponding figures and tables |
-|---|---|---|
+| --- | --- | --- |
 | `00_phylogeny.R` | Reconstruct the phylogenetic tree. | — |
 | `00_soil_extraction.R` | Extract and aggregate soil properties from HWSD v2.0. | — |
 | `01_latitude.R` | Examine relationships between leaf area and absolute latitude. | Fig. 1c–e, Supplementary Table 1 |
 | `02_map.R` | Map global sampling locations and assemble Fig. 1. | Fig. 1 |
 | `03_correlations.R` | Calculate Pearson correlations among absolute latitude and environmental variables. | Supplementary Fig. 1 |
-| `04_boxplots.R` | Compare environmental conditions among plant groups using one-way ANOVA and Tukey's HSD tests. | Supplementary Fig. 2 |
+| `04_boxplots.R` | Compare environmental conditions among plant groups using one-way ANOVA and Student–Newman–Keuls tests. | Supplementary Fig. 2 |
 | `05_selection.R` | Perform predictor selection, multicollinearity assessment and hierarchical partitioning. | Supplementary Table 2 |
 | `06_interactions.R` | Test interactions between plant group and environmental predictors. | Supplementary Table 3 |
 | `07_native.R` | Fit LMMs and PGLMMs for native species. | Table 1A, Fig. 2, Supplementary Table 4A |
@@ -108,7 +108,7 @@ The two scripts beginning with `00_` are optional because the processed dataset 
 
 - **Phylogenetic data**  
   Smith and Brown (2018).  
-  DOI: `10.1002/ajb2.1019`  
+  DOI: `10.1002/ajb2.1019`
 
 - **Map boundaries**  
   Natural Earth.  
